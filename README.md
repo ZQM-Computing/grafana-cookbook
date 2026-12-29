@@ -97,6 +97,8 @@ No dashboard rendering, datasource query, alert-evaluation, or concurrent-user b
 - **Message/automation systems:** [Mosquitto cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) and [Node-RED cookbook](https://github.com/ZQM-Computing/nodered-cookbook) cover adjacent event/flow patterns, not runtime dependencies.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
 
+#
+
 ### More from this series
 
 - [prometheus-cookbook](https://github.com/ZQM-Computing/prometheus-cookbook) — Metrics, scrape jobs, PromQL, and alert rules
