@@ -15,7 +15,7 @@ A **Grafana cookbook** for dashboards, datasources, and alerts for geospatial st
 
 ## Repository role and status
 
-**Status:** Active, public — first pattern pass written (design-only, gate 1 target; runtime validation pending). The table below lists what is written; no pattern has been runtime-validated yet.
+**Status:** Active, public — four design-stage patterns; none has been runtime-validated. This repository has no GitHub Actions workflow; its local layout test checks documented paths and repository files only, not Grafana API behavior.
 
 **What this repository is:** Grafana patterns — see the table below.
 
@@ -58,6 +58,10 @@ grafana-cookbook/
 
 - First pattern pass: complete (all 4 patterns, design-only).
 - Next: gate-3 runtime validation against the fleet's Grafana installs.
+
+## Execution safety gate
+
+Pattern 01 is illustrative and is not safe to run with real credentials as currently written: it stores the session cookie and login/API responses in fixed `/tmp` files, does not clean them up, does not enforce HTTPS, and does not fail reliably on HTTP error responses. Keep it limited to a disposable local development instance with throwaway credentials. Before broader use, harden it with a private temporary directory and cleanup trap, strict HTTP-status handling, and verified TLS configuration. The other patterns are also design-only and require target-version validation.
 
 ## Contributing
 
