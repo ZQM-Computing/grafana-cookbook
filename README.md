@@ -41,7 +41,7 @@ Platform engineers who visualize fleet and service health.
 
 All four patterns are design-only and the repository has no GitHub Actions workflow. Pattern 01's API script is explicitly unsafe for real credentials as currently written: it stores session cookies and API responses in fixed `/tmp` files, does not clean them up, does not enforce HTTPS, and does not reliably fail on HTTP errors. Do not run it with fleet credentials or against a shared instance. Review [pattern 01](examples/01-datasource-api/README.md) and the existing execution-safety gate; use only a disposable local Grafana instance with throwaway credentials if conducting a separately controlled manual review. No safe quickstart is certified.
 
-## Patterns
+## Examples / Patterns
 
 | # | Example | Status | What it demonstrates |
 |---|---------|--------|----------------------|
@@ -71,16 +71,6 @@ grafana-cookbook/
 
 Pattern 01 is illustrative and is not safe to run with real credentials as currently written: it stores the session cookie and login/API responses in fixed `/tmp` files, does not clean them up, does not enforce HTTPS, and does not fail reliably on HTTP error responses. Keep it limited to a disposable local development instance with throwaway credentials. Before broader use, harden it with a private temporary directory and cleanup trap, strict HTTP-status handling, and verified TLS configuration. The other patterns are also design-only and require target-version validation.
 
-## Contributing
-
-A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## More from this series
-
-- [prometheus-cookbook](https://github.com/ZQM-Computing/prometheus-cookbook) — Metrics, scrape jobs, PromQL, and alert rules
-- [mosquitto-cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) — MQTT broker setup, listeners, and pub/sub patterns
-- [geoserver-cookbook](https://github.com/ZQM-Computing/geoserver-cookbook) — Publishing, styling, federation, and securing OGC services
-
 ## Validation
 
 The repository has no GitHub Actions workflow. The local layout test checks README/LICENSE presence, full MIT license text, and documented example paths only. It does not call the Grafana API, create a datasource, validate the UID proxy route, execute Prometheus queries, or test dashboards/alerts. Pattern 01 remains design-only and carries an explicit unsafe-execution warning. The historical fleet UID-path observation is not a repository-level runtime test.
@@ -107,9 +97,19 @@ No dashboard rendering, datasource query, alert-evaluation, or concurrent-user b
 - **Message/automation systems:** [Mosquitto cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) and [Node-RED cookbook](https://github.com/ZQM-Computing/nodered-cookbook) cover adjacent event/flow patterns, not runtime dependencies.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
 
+## More from this series
+
+- [prometheus-cookbook](https://github.com/ZQM-Computing/prometheus-cookbook) — Metrics, scrape jobs, PromQL, and alert rules
+- [mosquitto-cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) — MQTT broker setup, listeners, and pub/sub patterns
+- [geoserver-cookbook](https://github.com/ZQM-Computing/geoserver-cookbook) — Publishing, styling, federation, and securing OGC services
+
 ## Maintenance
 
 Maintained independently by ZQM Computing. The documented fleet snapshot records Grafana 13.2.4 and Prometheus 3.15.1; recheck installed versions and the UID proxy route before changing examples. There is no Actions workflow. Preserve the default-credential and pattern-01 execution-safety warnings until the script is hardened and validated.
+
+## Contributing
+
+A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
