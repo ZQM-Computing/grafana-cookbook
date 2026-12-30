@@ -29,6 +29,10 @@ A **Grafana cookbook** for dashboards, datasources, and alerts for geospatial st
 
 Platform engineers who visualize fleet and service health.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Grafana 13.2.4
